@@ -15,9 +15,9 @@
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.0",
-    "@astrojs/rss": "^4.0.19",
+    "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.4",
-    "astro": "^7.4.0",
+    "astro": "^7.5.0",
     "sharp": "^0.35.0"
   }
 }
