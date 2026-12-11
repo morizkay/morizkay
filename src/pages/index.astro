@@ -1,44 +1,40 @@
 ---
 import { Image } from 'astro:assets';
 import avatar from '../assets/avatar.jpg';
-import Contact from '../components/Contact.astro';
-import FormattedDate from '../components/FormattedDate.astro';
-import Icon from '../components/Icon.astro';
-import ProjectIndex from '../components/ProjectIndex.astro';
 import { profile } from '../data/profile';
 import Page from '../layouts/Page.astro';
-import { getPublishedPosts } from '../lib/posts';
 
-const posts = (await getPublishedPosts()).slice(0, 3);
+const sections = [
+  { label: 'Projects', status: 'Under maintenance', href: '/maintenance/' },
+  { label: 'Blog / Video', status: 'Under maintenance', href: '/maintenance/' },
+];
 ---
 <Page>
-  <section class="intro" aria-labelledby="intro-title">
-    <div class="identity">
-      <Image src={avatar} alt={`Portrait of ${profile.name}`} width={96} height={96} loading="eager" />
-      <div><strong>{profile.name}</strong><span>@{profile.handle}</span></div>
+  <div class="page">
+    <div class="content">
+      <div class="identity">
+        <Image src={avatar} alt={`Portrait of ${profile.name}`} width={48} height={48} />
+        <h1>{profile.name}</h1>
+      </div>
+      <p class="line">Software developer in Jakarta, for <a class="link" href="https://tictag.io" target="_blank" rel="noopener noreferrer">Tictag</a>; maintaining <a class="link" href="https://efektif.app" target="_blank" rel="noopener noreferrer">Efektif</a>.</p>
+      <p class="line">
+        <a class="github" href={profile.github} rel="me">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.34-3.88-1.34-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+          <span>GitHub</span>
+        </a>
+      </p>
+
+      <ul class="sections">
+        {sections.map(section => (
+          <li>
+            <a href={section.href}>
+              <span>{section.label}</span>
+              <span class="status">{section.status}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
-    <h1 id="intro-title">I’m Rizky, a software developer. <span class="dim">I build developer tools, design systems, and the glue between AI agents and the tools we already use.</span></h1>
-    <p class="intro-text">I work at Tictag and maintain <a class="link" href="https://github.com/efektif">Efektif</a>, a React design system. Outside work I publish small, practical tools: a self-hosted LLM gateway, editor and agent integrations, local development utilities, and plugins for my Linux desktop.</p>
-    <dl class="facts">
-      <div><dt>Based in</dt><dd>{profile.location}</dd></div>
-      <div><dt>Working on</dt><dd>Tictag · Efektif</dd></div>
-      <div><dt>Timezone</dt><dd>{profile.timezone}</dd></div>
-    </dl>
-  </section>
-
-  <section id="work" class="section" aria-labelledby="work-title">
-    <div class="section-head"><h2 id="work-title">Selected projects</h2><a class="arrow-link" href="/projects/">Details and install <Icon name="arrow" size={14} /></a></div>
-    <ProjectIndex />
-  </section>
-
-  {posts.length > 0 && (
-    <section class="section" aria-labelledby="notes-title">
-      <div class="section-head"><h2 id="notes-title">Recent notes</h2><a class="arrow-link" href="/blog/">All notes <Icon name="arrow" size={14} /></a></div>
-      <ol class="post-index">{posts.map(post => (
-        <li><a class="post-row" href={`/blog/${post.id}/`}><FormattedDate date={post.data.pubDate} /><div><h3>{post.data.title}</h3><p>{post.data.description}</p></div></a></li>
-      ))}</ol>
-    </section>
-  )}
-
-  <Contact />
+    <footer>@{profile.handle}</footer>
+  </div>
 </Page>

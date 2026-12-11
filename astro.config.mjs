@@ -1,6 +1,5 @@
 // @ts-check
 
-import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import { defineConfig, fontProviders } from 'astro/config';
 
@@ -9,7 +8,7 @@ export default defineConfig({
 	site: 'https://morizkay.com',
 	output: 'static',
 	trailingSlash: 'always',
-	integrations: [mdx(), sitemap()],
+	integrations: [sitemap({ filter: page => !page.endsWith('/maintenance/') })],
 	// Downloaded at build time and self-hosted from /_astro/fonts/.
 	fonts: [
 		{

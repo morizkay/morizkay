@@ -8,16 +8,22 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "check": "astro check",
     "assets": "node scripts/generate-assets.mjs",
+    "lint": "oxlint",
+    "lint:fix": "oxlint --fix",
     "test": "node scripts/check-site.mjs",
     "preview": "astro preview",
     "astro": "astro"
   },
   "dependencies": {
-    "@astrojs/mdx": "^8.1.0",
-    "@astrojs/rss": "^4.0.20",
     "@astrojs/sitemap": "^3.7.4",
     "astro": "^7.5.0",
     "sharp": "^0.35.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "oxlint": "^1.97.0",
+    "typescript": "^6.0.3"
   }
 }
